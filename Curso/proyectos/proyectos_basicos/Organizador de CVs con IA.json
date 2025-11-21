@@ -1,0 +1,570 @@
+{
+  "name": "Organizador de CVs con IA",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Inscripcion",
+        "formDescription": "Formulario de postulacion a cargo.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "placeholder": "Juan Valdez",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "juanvaldez@mail.com"
+            },
+            {
+              "fieldLabel": "Cv",
+              "fieldType": "file",
+              "acceptFileTypes": ".pdf, .docs, .gdocs",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "38db47ea-6b7b-46a0-90bd-b9f1f8b73d70",
+      "name": "On form submission",
+      "webhookId": "f3f097b9-8222-4008-b5c3-6ec1fbaea5f8"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "Cv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "96175b55-b3c2-436b-a55e-bfc8b8c4c62a",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=El curriculum del postulante es:  {{ $json.text }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Extraiga informacion relevante de cv del candidato, para el cargo de desarroillador full Stack con ingerencia en flutter y java,  quiero que redactes una carta utilizando unos pocos parrafos, utilizando un tono formal y profesional, ya que se intoducira en un formulario en linea."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        480,
+        -16
+      ],
+      "id": "f41b013d-dc82-4c9e-8206-b562e4f28374",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        192
+      ],
+      "id": "2808f756-45a9-4055-a273-06828240cb43",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "4BOoObQy7Jo7tMY8",
+          "name": "OpenAi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"name\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n      \"direccion\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n      \"correo\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n      \"celular\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n\t\t\"educacion\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"object\"\n\t\t\t}\n\t\t},\n      \"habilidades_tecnologias\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"string\"\n\t\t\t}\n\t\t},\n      \"años_experiencia\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n      \"Resumen\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n      \"carta\": {\n\t\t\t\"type\": \"string\"\n\t\t}\n\t}\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        624,
+        192
+      ],
+      "id": "c3353564-f681-4c4f-8b48-258d44dcce89",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Gzp_XvilN5aCfd87jUCNSvCIeskxLWg3AyNP_XMbkjM",
+          "mode": "list",
+          "cachedResultName": "Cv",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Gzp_XvilN5aCfd87jUCNSvCIeskxLWg3AyNP_XMbkjM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Gzp_XvilN5aCfd87jUCNSvCIeskxLWg3AyNP_XMbkjM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ $json.output.name }}",
+            "Direccion ": "={{ $json.output.direccion }}",
+            "Correo": "={{ $json.output.correo }}",
+            "Celular": "={{ $json.output.celular }}",
+            "Educacion": "={{ $json.output.educacion }}",
+            "Hablidades y tecnologias": "={{ $json.output.habilidades_tecnologias }}",
+            "Años de experiencia": "={{ $json.output[\"años_experiencia\"] }}",
+            "Resumen": "={{ $json.output.Resumen }}",
+            "Carta": "={{ $json.output.carta }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Direccion ",
+              "displayName": "Direccion ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Correo",
+              "displayName": "Correo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Celular",
+              "displayName": "Celular",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Educacion",
+              "displayName": "Educacion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Hablidades y tecnologias",
+              "displayName": "Hablidades y tecnologias",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Años de experiencia",
+              "displayName": "Años de experiencia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Resumen",
+              "displayName": "Resumen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Carta",
+              "displayName": "Carta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        -16
+      ],
+      "id": "37898f7f-e5a8-4332-a88e-a06deadbd63d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uC2arvzIMRtljg09",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appjm4EVC5gWPNsbs",
+          "mode": "list",
+          "cachedResultName": "Cv",
+          "cachedResultUrl": "https://airtable.com/appjm4EVC5gWPNsbs"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblLslhtlGLiHMKy1",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appjm4EVC5gWPNsbs/tblLslhtlGLiHMKy1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ $json.output.name }}",
+            "Direccion": "={{ $json.output.direccion }}",
+            "Correo": "={{ $json.output.correo }}",
+            "Celular": "={{ $json.output.celular }}",
+            "Educacion": "={{ $json.output.educacion }}",
+            "Años de experiencia": "={{ $json.output[\"años_experiencia\"] }}",
+            "Resumen": "={{ $json.output.Resumen }}",
+            "Carta": "={{ $json.output.carta }}",
+            "Habilidades y tecnologias": "={{ $json.output.habilidades_tecnologias }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Direccion",
+              "displayName": "Direccion",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Correo",
+              "displayName": "Correo",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Celular",
+              "displayName": "Celular",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Educacion",
+              "displayName": "Educacion",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Habilidades y tecnologias",
+              "displayName": "Habilidades y tecnologias",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Años de experiencia",
+              "displayName": "Años de experiencia",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Resumen",
+              "displayName": "Resumen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Carta",
+              "displayName": "Carta",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1072,
+        208
+      ],
+      "id": "cc0614f3-c158-47af-b4d2-c1ba641a50da",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Mj8M1I1U3Sq2RAFg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "05a02456-6742-4e76-8a4b-8bdc6b75f237",
+              "name": "output.name",
+              "value": "={{ $json.output.name }}",
+              "type": "string"
+            },
+            {
+              "id": "d55846ef-c7e6-43f9-8d15-2c4a4a4958dd",
+              "name": "output.direccion",
+              "value": "={{ $json.output.direccion }}",
+              "type": "string"
+            },
+            {
+              "id": "ffcf2862-bc76-4063-88d9-5c71752ab0c8",
+              "name": "output.correo",
+              "value": "={{ $json.output.correo }}",
+              "type": "string"
+            },
+            {
+              "id": "0e7984a4-7e4f-444d-8010-b9bd25f2eedf",
+              "name": "output.celular",
+              "value": "={{ $json.output.celular }}",
+              "type": "string"
+            },
+            {
+              "id": "971c3350-8c85-4f49-b174-8c4f784e586e",
+              "name": "output.educacion",
+              "value": "={{ $json.output.educacion }}",
+              "type": "string"
+            },
+            {
+              "id": "bfc37e1a-cfdc-40f0-a723-09d210aa0d8e",
+              "name": "output.habilidades_tecnologias",
+              "value": "={{ $json.output.habilidades_tecnologias }}",
+              "type": "string"
+            },
+            {
+              "id": "061fd784-bd25-4ebf-a479-8c0e54f19e16",
+              "name": "output[\"años_experiencia\"]",
+              "value": "={{ $json.output[\"años_experiencia\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "85d68d0f-1b8d-4aae-8559-b5c7145c4057",
+              "name": "output.Resumen",
+              "value": "={{ $json.output.Resumen }}",
+              "type": "string"
+            },
+            {
+              "id": "9f280193-05e0-46c1-b327-29328fb26bd5",
+              "name": "output.carta",
+              "value": "={{ $json.output.carta }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        816,
+        128
+      ],
+      "id": "47b32d8f-54f3-4d64-9277-6ffcb053dbdd",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0429500-cce7-4a0e-8b55-e61c6e1333ab",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "uQH9p5k3K6HdHjB8",
+  "tags": []
+}

@@ -1,0 +1,213 @@
+{
+  "name": "LLM Evalua sentimiento de frase y lo califica",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1zFXIq8idpLixzq4xgrvl4Ear_c4apOe2qv9xxcRptoA",
+          "mode": "list",
+          "cachedResultName": "SentimientoLLMChain",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zFXIq8idpLixzq4xgrvl4Ear_c4apOe2qv9xxcRptoA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zFXIq8idpLixzq4xgrvl4Ear_c4apOe2qv9xxcRptoA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        352,
+        -320
+      ],
+      "id": "856ab533-0f4c-422e-86fa-e56feab60f97",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "YmjINxNW1J3VZjdc",
+          "name": "Google Sheets Trigger"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analizas el sentimiento de los comentarios. Los defines como: Positivo, Negativo o Neutral. En la respuesta solo me des si es positivo, negativa o neutra, no añadas más texto. El comentario es: {{ $json.Comentario }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        560,
+        -320
+      ],
+      "id": "c3fe8de1-dfcf-4f37-9947-e07187ca9868",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        496,
+        -112
+      ],
+      "id": "fd518a7b-2ad7-493d-b617-e57874a1f1ee",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "4BOoObQy7Jo7tMY8",
+          "name": "OpenAi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1zFXIq8idpLixzq4xgrvl4Ear_c4apOe2qv9xxcRptoA",
+          "mode": "list",
+          "cachedResultName": "SentimientoLLMChain",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zFXIq8idpLixzq4xgrvl4Ear_c4apOe2qv9xxcRptoA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zFXIq8idpLixzq4xgrvl4Ear_c4apOe2qv9xxcRptoA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Sentimiento": "={{ $json.text }}",
+            "Comentario": "={{ $('Google Sheets Trigger').item.json.Comentario }}"
+          },
+          "matchingColumns": [
+            "Comentario"
+          ],
+          "schema": [
+            {
+              "id": "Comentario",
+              "displayName": "Comentario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sentimiento",
+              "displayName": "Sentimiento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        -320
+      ],
+      "id": "d3c63008-69fe-4bfc-a0fb-3a320b68d14b",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uC2arvzIMRtljg09",
+          "name": "Google Sheets"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "3EGA5b3MBH2pH7M7",
+    "timeSavedPerExecution": 1
+  },
+  "versionId": "b4663c12-3e1d-44d2-a385-6f551256094c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "3EGA5b3MBH2pH7M7",
+  "tags": []
+}

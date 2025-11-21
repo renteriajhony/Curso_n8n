@@ -1,0 +1,84 @@
+{
+  "name": "Descarga de archivo google drive",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8990a89d-44da-4d94-9858-8fe8903cc7c7",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "12GfabnUJv3EcM9MteZcz1XEbuU4PGh7p9ZDu0uwHuAk",
+          "mode": "list",
+          "cachedResultName": "email_info",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12GfabnUJv3EcM9MteZcz1XEbuU4PGh7p9ZDu0uwHuAk/edit?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8ec7a8bb-a28a-4795-b390-367e9314ecc5",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QAswIrxPVYF8zFPR",
+          "name": "Google Drive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Descarga de archivo google drive",
+        "height": 272,
+        "width": 528,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "b2fe1d22-5e7a-4ff2-bc44-d43e0e0ec276",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fdc20e76-6960-4b50-a391-9246ae45dcf6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "SjSFpdjk55xyEMYm",
+  "tags": []
+}

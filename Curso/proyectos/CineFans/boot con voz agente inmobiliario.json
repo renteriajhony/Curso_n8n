@@ -1,0 +1,188 @@
+{
+  "name": "boot con voz agente inmobiliario",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inmueble",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2c99fbf7-a55c-4e2c-944d-2b1d141fa154",
+      "name": "Webhook",
+      "webhookId": "881a93c3-18f3-4172-9502-4b310ba9195c"
+    },
+    {
+      "parameters": {
+        "jsCode": "const mensajes= $json.body.data.transcript.map(i=>i.message);\nreturn [{\n  json:{todoslosMensajes:mensajes.join('\\n')}\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "4298fb51-7657-4a4a-88e9-38e741163907",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.todoslosMensajes }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "Nombre",
+              "description": "Nombre del cliente",
+              "required": true
+            },
+            {
+              "name": "Solicitud",
+              "description": "Mensajes"
+            },
+            {
+              "name": "departamento",
+              "description": "caracteristica del apartamento, zona"
+            },
+            {
+              "name": "Precio",
+              "description": "Valor del departamento, si no existe informacion, responde \"Sin especidifcar\""
+            },
+            {
+              "name": "contacto",
+              "description": "Información de contacto del cliente",
+              "required": true
+            },
+            {
+              "name": "Confirmacion",
+              "type": "boolean",
+              "description": "Si el cliente confirma que esta interesado en algun apartamento y quiere que un agente lo contacte"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f0f8cff8-7ff1-461e-85e5-c14d07540f60",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        352,
+        208
+      ],
+      "id": "69110601-a41f-4140-93e0-da2569119519",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "3Lqywe08etLYCdfV",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "jhony@yopmail.com",
+        "subject": "=Prospectos de compra:  {{ $json.output.Nombre }}",
+        "emailType": "text",
+        "message": "=Se comunica al departamento que el cliente: {{ $json.output.Nombre }} a solicitado: {{ $json.output.Solicitud }}; con las caracteristicas: {{ $json.output.departamento }} con un precio de alrededor de: {{ $json.output.Precio }}, pueden contactar al cliente en:  {{ $json.output.contacto }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        768,
+        0
+      ],
+      "id": "f4de163a-f7d5-4140-9b66-79b6b35a33b2",
+      "name": "Send a message",
+      "webhookId": "d06d3f4c-2e38-42e1-880f-e71aec2b6bf5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XUe69ihIkKre4EQT",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f3893550-bdb7-4bc2-b8b8-1f75a8a56e90",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c67189a2a5cc939b779526305da0ba3d00e6c8cefb861e34dc708cd69afa1ed0"
+  },
+  "id": "KLVxVZmIx5l7eSkY",
+  "tags": []
+}

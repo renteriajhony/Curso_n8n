@@ -1,0 +1,151 @@
+{
+  "name": "Transformar datos con Code",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1nbMm67bLnM20Lfdv7D_7Zrmqo-l9oBchFMAaEE882ks",
+          "mode": "list",
+          "cachedResultName": "Correos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nbMm67bLnM20Lfdv7D_7Zrmqo-l9oBchFMAaEE882ks/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nbMm67bLnM20Lfdv7D_7Zrmqo-l9oBchFMAaEE882ks/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "368702f9-fab6-4e06-b0de-e1a2c80f05b3",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "YmjINxNW1J3VZjdc",
+          "name": "Google Sheets Trigger"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $input.all()) {\n const ahora = new Date();\n  const fecha = ahora.toLocaleDateString('es-ES', {\n      day: '2-digit',\n      month: '2-digit', \n      year: 'numeric'\n  });\n    \n    item.json.fecha = fecha;\n  }\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a59cdfb4-ef37-442d-864d-26d0e74f6416",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "af1e53db-b21e-47c4-ba86-54bc1f168d44",
+              "name": "listaNum",
+              "value": "[1,2,3]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        -320
+      ],
+      "id": "bc476bbd-7af4-486b-a350-633ff9bb5fb7",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ],
+      "id": "1748d33e-bee8-46f8-a85c-e85372d6ae6e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n// for (const item of $input.first().json.listaNum) {\n//   item.add()\n// }\n$input.first().json.listaNum.push(4);\n\n\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        -320
+      ],
+      "id": "fe6d6787-ce98-484c-956c-e1e7193259dd",
+      "name": "Code in JavaScript1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a58684b0-1d7f-421b-9a1f-af3ae733064e",
+  "meta": {
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "kjmCfjkzm95OLrwL",
+  "tags": []
+}

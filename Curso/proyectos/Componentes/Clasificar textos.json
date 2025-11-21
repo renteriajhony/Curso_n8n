@@ -1,0 +1,394 @@
+{
+  "name": "Clasificar textos",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo",
+          "mode": "list",
+          "cachedResultName": "Clasificar textos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        -224
+      ],
+      "id": "ba761af3-c0a4-4a90-8696-1fbf534f9a5e",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "YmjINxNW1J3VZjdc",
+          "name": "Google Sheets Trigger"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.Texto }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Programacion",
+              "description": "Texto que habla sobre programacion o tecnologias de programacion"
+            },
+            {
+              "category": "Marketing",
+              "description": "Habla de estategias o marqueting"
+            },
+            {
+              "category": "General",
+              "description": "Texto cualquiera"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        -48,
+        -224
+      ],
+      "id": "d8139786-2325-4be3-9ea2-5f1ea7dfb4fc",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -112,
+        -16
+      ],
+      "id": "97177aa9-4c77-42aa-8d4c-063ac9d1a92f",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "4BOoObQy7Jo7tMY8",
+          "name": "OpenAi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo",
+          "mode": "list",
+          "cachedResultName": "Clasificar textos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Texto": "={{ $('Google Sheets Trigger').item.json.Texto }}",
+            "Clase": "={{ $json.Clase }}"
+          },
+          "matchingColumns": [
+            "Texto"
+          ],
+          "schema": [
+            {
+              "id": "Texto",
+              "displayName": "Texto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Clase",
+              "displayName": "Clase",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        304,
+        -336
+      ],
+      "id": "fbca61ab-7bc4-4ab9-9644-0d1ab52f70bf",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uC2arvzIMRtljg09",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo",
+          "mode": "list",
+          "cachedResultName": "Clasificar textos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Texto": "={{ $('Google Sheets Trigger').item.json.Texto }}",
+            "Clase": "={{ $json.Clase }}"
+          },
+          "matchingColumns": [
+            "Texto"
+          ],
+          "schema": [
+            {
+              "id": "Texto",
+              "displayName": "Texto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Clase",
+              "displayName": "Clase",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        -192
+      ],
+      "id": "a7299f76-3751-49d2-88a1-7c40b0d564f1",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uC2arvzIMRtljg09",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo",
+          "mode": "list",
+          "cachedResultName": "Clasificar textos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QJXhuf-S2CYuAGKxs6sgvciViHhd5jDcPxcsIGcGkEo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Texto": "={{ $('Google Sheets Trigger').item.json.Texto }}",
+            "Clase": "={{ $json.Clase }}"
+          },
+          "matchingColumns": [
+            "Texto"
+          ],
+          "schema": [
+            {
+              "id": "Texto",
+              "displayName": "Texto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Clase",
+              "displayName": "Clase",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        -16
+      ],
+      "id": "aa4ae9c8-f888-42bd-be01-abf4e1c23ee4",
+      "name": "Update row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uC2arvzIMRtljg09",
+          "name": "Google Sheets"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ff8e4ea5-d438-41ed-a054-aba1305247e3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "GXDOVdJC4n6njVbU",
+  "tags": []
+}

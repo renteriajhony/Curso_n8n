@@ -1,0 +1,136 @@
+{
+  "name": "Trigger on a schedule",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            },
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        48,
+        112
+      ],
+      "id": "37ea3f49-65a5-4d3a-b4ff-6be10c63e73d",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Correo }}",
+        "subject": "=",
+        "message": "=<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Gracias por estar !!!</title>\n  </head>\n  <body style=\"font-family: Arial, sans-serif; background-color: #f4f6fb; margin: 0; padding: 0;\">\n    <div style=\"max-width: 500px; margin: 40px auto; background-color: #ffffff; border-radius: 8px; padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); text-align: center;\">\n      <h1 style=\"color: #0ea5a4; font-size: 22px; margin-bottom: 12px;\">¡Hola,{{ $json.Nombre }}!</h1>\n      <p style=\"color: #374151; font-size: 16px; margin: 0;\">\n        ¡Gracias por unirte al curso de <strong>n8n</strong>! Nos alegra mucho tenerte con nosotros.\n      </p>\n    </div>\n  </body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        464,
+        112
+      ],
+      "id": "aa413b36-f1ff-479b-a985-e017f3fa26f0",
+      "name": "Send a message",
+      "webhookId": "cfad49d1-563b-422b-9d65-4a42c9bd9696",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZCMrMkbwW29xAjwl",
+          "name": "Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xtpTnFe1Cgn6dXQa-wU84TFyZm7v84IsGLEJuF8XjzY",
+          "mode": "list",
+          "cachedResultName": "base_datos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xtpTnFe1Cgn6dXQa-wU84TFyZm7v84IsGLEJuF8XjzY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xtpTnFe1Cgn6dXQa-wU84TFyZm7v84IsGLEJuF8XjzY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        112
+      ],
+      "id": "1874ac63-a662-4243-9ac1-1c2e0c12e57e",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uC2arvzIMRtljg09",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Envio de correo con trigger \nEnvio de correo cada 5 minutos y cada hora, lectura de correo desde google sheet",
+        "height": 288,
+        "width": 688,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "b19ce037-4555-4ee7-98fe-de62fe387a14",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4b426902-473a-43b0-980f-dd83b5125528",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "rdo7DsRVESJpWfxF",
+  "tags": []
+}

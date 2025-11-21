@@ -1,0 +1,106 @@
+{
+  "name": "MCP Noticias",
+  "nodes": [
+    {
+      "parameters": {
+        "description": "Este tool trae noticias de https://www.infobae.com/colombia/ ",
+        "workflowId": {
+          "__rl": true,
+          "value": "9bIr0Dh8evXb2K4n",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/9bIr0Dh8evXb2K4n",
+          "cachedResultName": "WebScraping_infobae"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {}
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        -400,
+        32
+      ],
+      "id": "bcb1015f-043f-4669-9228-de759bed045a",
+      "name": "Noticias infobae"
+    },
+    {
+      "parameters": {
+        "description": "Este tool trae noticias de https://elpais.com/america-colombia/actualidad/",
+        "workflowId": {
+          "__rl": true,
+          "value": "YfyYzoqaJnQPoBjl",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/YfyYzoqaJnQPoBjl",
+          "cachedResultName": "WebScraping_elpais_colombia"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        -48,
+        32
+      ],
+      "id": "de28d74b-15c6-4a00-ae9b-815ab3e82aee",
+      "name": "Noticias el pais"
+    },
+    {
+      "parameters": {
+        "path": "noticias"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -368,
+        -192
+      ],
+      "id": "2b5c3155-d6af-4920-88d2-cbf06874ffe6",
+      "name": "Noticias MCP Server Trigger",
+      "webhookId": "83f0e74a-ca06-450c-a1af-4b4433979139"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Noticias infobae": {
+      "ai_tool": [
+        [
+          {
+            "node": "Noticias MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noticias el pais": {
+      "ai_tool": [
+        [
+          {
+            "node": "Noticias MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5a8c3eba-d6a5-4f3a-ab44-317632bc7ebd",
+  "meta": {
+    "instanceId": "c67189a2a5cc939b779526305da0ba3d00e6c8cefb861e34dc708cd69afa1ed0"
+  },
+  "id": "aBXRWUh2Bfe9n9mq",
+  "tags": []
+}

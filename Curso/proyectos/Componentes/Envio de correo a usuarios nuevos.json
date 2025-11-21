@@ -1,0 +1,97 @@
+{
+  "name": "Envio de correo a usuarios nuevos",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1xtpTnFe1Cgn6dXQa-wU84TFyZm7v84IsGLEJuF8XjzY",
+          "mode": "list",
+          "cachedResultName": "base_datos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xtpTnFe1Cgn6dXQa-wU84TFyZm7v84IsGLEJuF8XjzY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xtpTnFe1Cgn6dXQa-wU84TFyZm7v84IsGLEJuF8XjzY/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        80,
+        112
+      ],
+      "id": "98bbfb5d-a0fd-4184-9dce-5f9df6b8c3fd",
+      "name": "Google Sheets Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Correo }}",
+        "subject": "New User reteriapp",
+        "message": "=<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Bienvenida</title>\n  </head>\n  <body style=\"font-family: Arial, sans-serif; background-color: #f4f6fb; margin: 0; padding: 0;\">\n    <div style=\"max-width: 500px; margin: 40px auto; background-color: #ffffff; border-radius: 8px; padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); text-align: center;\">\n      <h1 style=\"color: #0ea5a4; font-size: 22px; margin-bottom: 12px;\">¡Hola, {{ $json.Nombre }}! 👋</h1>\n      <p style=\"color: #374151; font-size: 16px; margin: 0;\">\n        ¡Bienvenido(a) al curso de <strong>n8n</strong>! Nos alegra mucho tenerte con nosotros.\n      </p>\n    </div>\n  </body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        288,
+        112
+      ],
+      "id": "b7652871-94d1-4fdd-bc84-d705c485244b",
+      "name": "Send a message",
+      "webhookId": "75eb16de-c428-443d-9e12-2aebe1e51246"
+    },
+    {
+      "parameters": {
+        "content": "## Envio de correo a usuarios nuevos\nAl crearse una columna nueva en el excel, dispara el envio del correo.",
+        "height": 304,
+        "width": 528,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "565ac916-b835-4e8c-ba46-c5cdf86b9a82",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "32083821-fd0e-47a5-ab14-62ff453e6e09",
+  "meta": {
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "ps7xwq0Cp4e02a98",
+  "tags": []
+}

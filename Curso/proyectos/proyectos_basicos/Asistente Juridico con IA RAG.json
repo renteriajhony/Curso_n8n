@@ -1,0 +1,339 @@
+{
+  "name": "Asistente Juridico con IA RAG",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Soy tu asistente sobre derecho civil",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        48
+      ],
+      "id": "7f4b993c-e6f8-4d0a-b55e-f80a90f5b391",
+      "name": "When chat message received",
+      "webhookId": "3604a644-95d7-4b92-b916-376d24eedc27"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Contesta a este mensaje: {{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a legal assistant who provides civil assistance; for this you have a tool provided by the Colombian civil code, so that you can give answers within that context. I want you to answer the messages in Spanish."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        208,
+        48
+      ],
+      "id": "da47e517-05cb-41cc-a23f-2858f05988cf",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('When chat message received').item.json.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        288
+      ],
+      "id": "cbdc049e-2db6-4b0f-9599-e76ab7876c46",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "hHS5LDsVU4DN9fBi",
+          "name": "Postgres docker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        256
+      ],
+      "id": "95a22ad8-82aa-4e4b-abca-8f52d2e06809",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "4BOoObQy7Jo7tMY8",
+          "name": "OpenAi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Codigo civil colombiano vector",
+        "includeDocumentMetadata": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        400,
+        256
+      ],
+      "id": "5c328c7e-9f00-4e67-9fcd-e2508988b54a",
+      "name": "Postgres PGVector Store",
+      "credentials": {
+        "postgres": {
+          "id": "hHS5LDsVU4DN9fBi",
+          "name": "Postgres docker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        416
+      ],
+      "id": "291c20a1-d729-43cf-8b24-94ff7197d3c9",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "4BOoObQy7Jo7tMY8",
+          "name": "OpenAi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1z65rsRrpF6ZwkNvoI8zWVYkiizL9LG7z",
+          "mode": "list",
+          "cachedResultName": "codigo_civil_colombia.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1z65rsRrpF6ZwkNvoI8zWVYkiizL9LG7z/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        32,
+        -432
+      ],
+      "id": "22f35bf3-db2d-4692-a8c4-a3731bf1a0e1",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "QAswIrxPVYF8zFPR",
+          "name": "Google Drive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        -432
+      ],
+      "id": "7d33b636-4d85-4863-9f80-8034cb3387e7",
+      "name": "Postgres PGVector Store1",
+      "credentials": {
+        "postgres": {
+          "id": "hHS5LDsVU4DN9fBi",
+          "name": "Postgres docker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        -208
+      ],
+      "id": "f8aef50b-6be8-4b6a-80ad-4fbeb60242fa",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "4BOoObQy7Jo7tMY8",
+          "name": "OpenAi"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        384,
+        -224
+      ],
+      "id": "8f911973-e40e-494d-b939-57308e55850a",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "content": "### Flujo para vectorizar documento codigo civil colombiano, posterior mente se utiliza en el chat",
+        "height": 464,
+        "width": 736,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -48,
+        -528
+      ],
+      "typeVersion": 1,
+      "id": "bca6e039-938f-47f2-a0cc-525642a5b990",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "### Asistente juridico configurado con RAG para resilver problemas civiles",
+        "height": 576,
+        "width": 816,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -48
+      ],
+      "typeVersion": 1,
+      "id": "b4a0d999-7d37-4354-8f3b-7e8d8f2e78da",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres PGVector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Postgres PGVector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Postgres PGVector Store1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Postgres PGVector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Postgres PGVector Store1",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "d937268a-d783-48b1-ad3c-3df7bb9c3584",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "luXEWS52YotkftVk",
+  "tags": []
+}

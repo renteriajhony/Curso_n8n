@@ -1,0 +1,367 @@
+{
+  "name": "Flow Others case",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1nbMm67bLnM20Lfdv7D_7Zrmqo-l9oBchFMAaEE882ks",
+          "mode": "list",
+          "cachedResultName": "Correos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nbMm67bLnM20Lfdv7D_7Zrmqo-l9oBchFMAaEE882ks/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nbMm67bLnM20Lfdv7D_7Zrmqo-l9oBchFMAaEE882ks/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -176
+      ],
+      "id": "ae447a1f-c229-40cc-9241-6ce9e105a186",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "YmjINxNW1J3VZjdc",
+          "name": "Google Sheets Trigger"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Correos }}",
+                    "rightValue": "gabriela",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "d90ed402-4f9e-4a90-8e89-128ec19e7bc6"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "gabriela"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a56f5fcf-3541-4115-b5a2-f338fcdb0bff",
+                    "leftValue": "default",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Other"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        432,
+        -144
+      ],
+      "id": "d9a76459-b68a-4181-b653-5b3f20a7d832",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1kp54Tbbrs1dx-6RISTnXd_SfiUdu07A5QdMQoIxfePM",
+          "mode": "list",
+          "cachedResultName": "DB2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1kp54Tbbrs1dx-6RISTnXd_SfiUdu07A5QdMQoIxfePM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1kp54Tbbrs1dx-6RISTnXd_SfiUdu07A5QdMQoIxfePM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        336
+      ],
+      "id": "dd3961b7-57b1-4aaf-a188-a0be044d9b60",
+      "name": "Get row(s) DB2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uC2arvzIMRtljg09",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "12nfMlZygBZcejn_vr3ifPBE57MMyFWRHkQ0T6KCWeMQ",
+          "mode": "list",
+          "cachedResultName": "DB1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12nfMlZygBZcejn_vr3ifPBE57MMyFWRHkQ0T6KCWeMQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12nfMlZygBZcejn_vr3ifPBE57MMyFWRHkQ0T6KCWeMQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        112
+      ],
+      "id": "64530556-426d-49f2-8828-c084fd6fdf80",
+      "name": "Get row(s) DB1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uC2arvzIMRtljg09",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "Nombres",
+              "field2": "Nombres"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.compareDatasets",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        176
+      ],
+      "id": "352fb9db-0f42-486b-be39-32fd10eb0b2a",
+      "name": "Compare Datasets"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        256
+      ],
+      "id": "08e0c0ec-4f13-467d-bfa7-8b017b40f39f",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        176,
+        320
+      ],
+      "id": "663b98b3-7a27-4ca8-b782-f969c4d47bca",
+      "name": "Wait",
+      "webhookId": "49a5279e-56c7-41c6-a467-a48e4ed923f8"
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $json.Correos }}: No tiene contenido"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        336,
+        -288
+      ],
+      "id": "9ff96455-cf47-47b2-8a05-851def6276b4",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bb41c180-4c85-47cd-a292-366307ec59c3",
+              "leftValue": "={{ $json.Contenido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        48,
+        -176
+      ],
+      "id": "484b21c4-cf57-4ac9-97df-25bcc140552c",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [],
+        []
+      ]
+    },
+    "Get row(s) DB1": {
+      "main": [
+        [
+          {
+            "node": "Compare Datasets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) DB2": {
+      "main": [
+        [
+          {
+            "node": "Compare Datasets",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) DB1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) DB2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4695ca24-7789-4a32-aea6-edd5315e2c4b",
+  "meta": {
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "3nlJsZ5Q3MCjluJD",
+  "tags": []
+}

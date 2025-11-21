@@ -1,0 +1,79 @@
+{
+  "name": "Sub flujo de captura de formularios",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "Edad",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        160,
+        -16
+      ],
+      "id": "e64adb23-d431-4bd9-be7b-aec5b56fdbde",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "resource": "spreadsheet",
+        "title": "=Sub WorkFlow {{ $json.Edad }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        -16
+      ],
+      "id": "39d785e2-4957-476b-a941-31226563ff35",
+      "name": "Create spreadsheet"
+    },
+    {
+      "parameters": {
+        "content": "## Crea hoja de google sheet, cuando se ejecuta workflow padre",
+        "height": 272,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        80,
+        -96
+      ],
+      "id": "d5bd3aae-dd34-44a0-a839-9ff0cc6e0f29",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Create spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9da5e975-4ce9-4a0c-a9ca-f006b63f5ef4",
+  "meta": {
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "yOHR0yBfENE9cHxV",
+  "tags": []
+}

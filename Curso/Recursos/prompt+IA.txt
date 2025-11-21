@@ -1,0 +1,2 @@
+Extrae el precio total, el precio unitario de cada producto 
+y la cantidad comprada de cada producto:  {{ $json.text }}

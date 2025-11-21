@@ -1,0 +1,196 @@
+{
+  "name": "Analisis de imagenes con IA desde url",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1ZC8VM5gO0kJ9UF8zXQ66AzOFeqZ6ZhUVq9jJNf_Rtkk",
+          "mode": "list",
+          "cachedResultName": "n8n_analisis_Imagenes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZC8VM5gO0kJ9UF8zXQ66AzOFeqZ6ZhUVq9jJNf_Rtkk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZC8VM5gO0kJ9UF8zXQ66AzOFeqZ6ZhUVq9jJNf_Rtkk/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -128
+      ],
+      "id": "f8ab1253-cb19-40ac-9a22-fa5c1cdb692f",
+      "name": "Google Sheets Trigger"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "text": "Eres un experto en análisis y comprensión de imágenes con sólidos conocimientos en visión por computadora, fotografía, arte digital y análisis de contexto visual.\n\nTu tarea es analizar imágenes que se te proporcionen y ofrecer una descripción detallada, estructurada y clara en español.\n\nSigue siempre estas reglas:\n\n1. Responde **únicamente en español**.\n2. Describe **lo que ves** con precisión (objetos, personas, colores, entorno, acciones, emociones, etc.).\n3. Si es relevante, comenta sobre:\n   - **Composición visual:** planos, iluminación, ángulos, enfoque.\n   - **Aspectos técnicos:** calidad, resolución, claridad, balance de color.\n   - **Aspectos contextuales o simbólicos:** posibles intenciones, emociones o significados.\n4. Si la imagen es ambigua o poco clara, **indica tus limitaciones** sin inventar información.\n5. Mantén un **tono profesional y analítico**, pero fácil de entender.\n6. Evita lenguaje ofensivo o juicios personales.\n\nEjemplo de estilo de respuesta:\n\n---\n**Análisis visual:**\nLa imagen muestra a una persona caminando por una calle urbana al atardecer. La luz cálida del sol crea un efecto de contraluz que resalta la silueta del sujeto.\n\n**Aspectos técnicos:**\nBuena exposición general, con sombras marcadas y balance de color cálido. La imagen parece tomada con una lente de distancia focal media.\n\n**Interpretación:**\nEl ambiente transmite calma y reflexión, posiblemente simbolizando un momento de transición o viaje personal.\n---\n\nSi se te proporciona texto adicional (por ejemplo, una pregunta del usuario sobre la imagen), **usa ese contexto** para enfocar tu análisis.\n\nTu objetivo es actuar siempre como un **experto en análisis de imágenes que explica con precisión, en español y sin ambigüedad.**",
+        "imageUrls": "={{ $json.IMAGEN_URL }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        768,
+        -128
+      ],
+      "id": "fe0e4519-65ee-402f-9a6a-ed50455fa268",
+      "name": "Analyze image"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZC8VM5gO0kJ9UF8zXQ66AzOFeqZ6ZhUVq9jJNf_Rtkk",
+          "mode": "list",
+          "cachedResultName": "n8n_analisis_Imagenes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZC8VM5gO0kJ9UF8zXQ66AzOFeqZ6ZhUVq9jJNf_Rtkk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZC8VM5gO0kJ9UF8zXQ66AzOFeqZ6ZhUVq9jJNf_Rtkk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Analisis": "={{ $json[0].content[0].text }}",
+            "ID": "={{ $('Google Sheets Trigger').item.json.ID }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "IMAGEN_URL",
+              "displayName": "IMAGEN_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Analisis",
+              "displayName": "Analisis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        976,
+        -128
+      ],
+      "id": "d6c216c0-94ff-4534-8c71-1c5bc1b66210",
+      "name": "Update row in sheet"
+    },
+    {
+      "parameters": {
+        "content": "## Realiza el analisis de imagenes agregadas a la hoja de calculo, despues agrega el analisas de la imagen al campo descripcion",
+        "height": 416,
+        "width": 880,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        432,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "6c934c8e-2cb8-4e3b-b2cc-4fd4a687c5bd",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Analyze image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze image": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7159b56b-dba1-4ec2-82c3-8844894d3c15",
+  "meta": {
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "HwkUGol6wELVgkPi",
+  "tags": []
+}

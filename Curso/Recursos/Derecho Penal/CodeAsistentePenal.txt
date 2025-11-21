@@ -1,0 +1,43 @@
+const texto = String($input.first().json.text || "");
+
+// Detectar capítulos
+const capRegex = /CAP[IÍ]TULO\s+[IVXLC]+[\s\n]+([^\n]+)/gi;
+const caps = [];
+let capMatch;
+while ((capMatch = capRegex.exec(texto)) !== null) {
+  const index = capMatch.index;
+  const capitulo = capMatch[0].match(/CAP[IÍ]TULO\s+[IVXLC]+/i)[0].trim();
+  const nombre = capMatch[1].trim();
+  caps.push({ index, capitulo, nombre });
+}
+
+// Mejor expresión regular para artículos
+const articuloRegex = /Artículo\s+((?:\d+(?:-?[A-F])?)|(?:[IVXLCDM]+))[°º]?\.-\s*((?:.*?(?:\n|$))+?)(?=(?:^|\n)Artículo\s+(?:\d+(?:-?[A-F])?|[IVXLCDM]+)[°º]?\.-|(?:^|\n)(?:CAP[IÍ]TULO|T[IÍ]TULO|SECCI[ÓO]N)|\Z)/gmi;
+const matches = [...texto.matchAll(articuloRegex)];
+
+const resultado = matches.map(match => {
+  const raw = match[1]; 
+  const articuloIndex = match.index;
+
+  let contenido = match[2]
+    .replace(/\r/g, '')
+    .split('\n')
+    .map(line => line.trim())
+    .filter(line => line.length > 0)
+    .join('\n');
+
+  const descripcion = `Artículo ${raw}°.- ${contenido}`;
+
+  const cap = caps.filter(c => c.index <= articuloIndex).pop();
+  const capituloNumero = cap ? cap.capitulo : null;
+  const capituloNombre = cap ? cap.nombre : null;
+
+  return {
+    artículo: `${raw}`,
+    descripcion,
+    capituloNumero,
+    capituloNombre
+  };
+});
+
+return resultado.map(r => ({ json: r }));

@@ -1,0 +1,149 @@
+{
+  "name": "Captura de datos formulario, envio de email",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Contacto",
+        "formDescription": "Llenar datos de contacto",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "placeholder": "Juan"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "mail@mail.com"
+            },
+            {
+              "fieldLabel": "Edad",
+              "fieldType": "number",
+              "placeholder": "18"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        160,
+        48
+      ],
+      "id": "52875397-f936-47fa-a1b5-96bbc8bb6856",
+      "name": "On form submission",
+      "webhookId": "1718cf6e-86a5-4aa7-ae8e-256026923025"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.Email }}",
+        "subject": "Envio correo desde formulario n8n",
+        "emailType": "text",
+        "message": "=Hola, {{ $('On form submission').item.json.Name }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        576,
+        48
+      ],
+      "id": "3e8527ac-a08b-4999-b2f1-1727f9b8d55b",
+      "name": "Send a message",
+      "webhookId": "ac705ea3-2ff9-4262-affa-44c4dceeaa93"
+    },
+    {
+      "parameters": {
+        "content": "## Captura de datos de formulario y envio de email\nCuando se realiza el envio del formulario, envia email a correo registrado en el formulario\n",
+        "height": 368,
+        "width": 624,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        80,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "c5180bca-c584-4e46-b2b0-9dbef7825e2b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "qNuz0KveMi0k0p40"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Edad": "={{ $json.Edad }}"
+          },
+          "matchingColumns": [
+            "Edad"
+          ],
+          "schema": [
+            {
+              "id": "Edad",
+              "displayName": "Edad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        48
+      ],
+      "id": "71f13402-4f9a-457e-8e6e-c6d20abacb40",
+      "name": "Call 'other'"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Call 'other'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'other'": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4e529311-c0ef-425d-b661-2c94309c9d81",
+  "meta": {
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "2rFqRsH0oijA91WO",
+  "tags": []
+}

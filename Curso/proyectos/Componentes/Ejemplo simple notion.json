@@ -1,0 +1,68 @@
+{
+  "name": "Ejemplo simple notion",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "14a4af15-be15-43ee-9b01-4a52341e2332",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "2a9180b4-923c-807d-a314-c23f8e973f57",
+          "mode": "list",
+          "cachedResultName": "Prueba",
+          "cachedResultUrl": "https://www.notion.so/2a9180b4923c807da314c23f8e973f57"
+        },
+        "title": "Titulo de prueba",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "5bff2fe8-8f0c-406c-9cb9-9275d97ef057",
+      "name": "Create a database page",
+      "credentials": {
+        "notionApi": {
+          "id": "0LEiTigT8XvjO1Mp",
+          "name": "Notion account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Create a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "af9292ed-804d-473f-a4ea-196b78e8ced8",
+  "meta": {
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "qbKs5XJz95mdGwlD",
+  "tags": []
+}

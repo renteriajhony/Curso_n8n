@@ -1,0 +1,69 @@
+{
+  "name": "n8n con FlutterFlow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "f0537375-c347-4d53-b456-37799b23f621",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e58fc13e-f9d5-41d5-a6c8-e0da7b3d730c",
+      "name": "Webhook",
+      "webhookId": "f0537375-c347-4d53-b456-37799b23f621"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.receptor }}",
+        "subject": "={{ $json.body.asunto }}",
+        "message": "={{ $json.body.contenido }}\n\n\nEnviado por: {{ $json.body.emisor }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d0746ff5-3e90-49c2-af4f-c8dfcf230cbe",
+      "name": "Send a message",
+      "webhookId": "915a4d1b-db6c-4cbb-9476-e0fc9c5227bf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZCMrMkbwW29xAjwl",
+          "name": "Gmail"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bef74d82-7399-491b-b057-3375503f8381",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "tgobMwVDWZfvEdpa",
+  "tags": []
+}

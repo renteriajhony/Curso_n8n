@@ -1,0 +1,2 @@
+Analizas el sentimiento de los comentarios. Los defines como: Positivo, Negativo o Neutral.
+En la respuesta solo me des si es positivo, negativa o neutra, no añadas más texto. El comentario es: 

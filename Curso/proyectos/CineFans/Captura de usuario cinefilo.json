@@ -1,0 +1,140 @@
+{
+  "name": "Captura de usuario cinefilo",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cinefans",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5be25b7e-e8ca-47b5-9221-43f03d1b6086",
+      "name": "Webhook",
+      "webhookId": "66f01cc3-477c-49d7-aae9-8cdb2aa1132c"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.email }}",
+        "subject": "Ahora eres parte de CineFans",
+        "emailType": "text",
+        "message": "Gracias por unirte a la comunidad mas grande de cinefilos",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "51504280-d103-49c8-beea-a782b840ed68",
+      "name": "Send a message",
+      "webhookId": "22ac4790-4f87-4e1f-a6d1-2d11a8cfa191",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XUe69ihIkKre4EQT",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Mrnv8VihG6saqOifmU3fGKD5YrKlQ-T3TBoFVSOcstw",
+          "mode": "list",
+          "cachedResultName": "Cinefilos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Mrnv8VihG6saqOifmU3fGKD5YrKlQ-T3TBoFVSOcstw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Mrnv8VihG6saqOifmU3fGKD5YrKlQ-T3TBoFVSOcstw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Correos": "={{ $('Webhook').item.json.body.email }}"
+          },
+          "matchingColumns": [
+            "Correos"
+          ],
+          "schema": [
+            {
+              "id": "Correos",
+              "displayName": "Correos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "cc68f387-681f-4de3-96a2-eaf6859030be",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MeXfaeBzkYTtmlF7",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e5c6c3b2-9d3d-4e52-91ef-16de8da29be6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c67189a2a5cc939b779526305da0ba3d00e6c8cefb861e34dc708cd69afa1ed0"
+  },
+  "id": "oQFIo0Y5pH3TCyNC",
+  "tags": []
+}

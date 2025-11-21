@@ -1,0 +1,14 @@
+{
+	"type": "object",
+	"properties": {
+		"Fecha": {
+			"type": "string"
+		},
+		"productos": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			}
+		}
+	}
+}

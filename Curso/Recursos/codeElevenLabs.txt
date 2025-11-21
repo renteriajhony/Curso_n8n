@@ -1,0 +1,4 @@
+const mensajes= $json.body.data.transcript.map(i=>i.message);
+return [{
+  json:{todoslosMensajes:mensajes.join('\n')}
+}];

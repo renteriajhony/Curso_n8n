@@ -1,0 +1,7 @@
+Ahora vamos a configurar el chatbot. La interacción será la siguiente:
+1. El usuario enviará un mensaje al chatbot y este enviará el mensaje del usuario a mi webhook " "
+2. Mientras se espera la respuesta del chatbot habrán 3 puntos suspensivos de espera.
+3. El webhook devolverá una respuesta con el esquema: {"response": "mensaje de respuesta"} y este 
+   "mensaje de respuesta" será mostrado como respuesta en el chat
+
+Asimismo quiero que el mensaje inicial del chatbot se mantenga pero que en lugar de Netflix diga Cinefans.

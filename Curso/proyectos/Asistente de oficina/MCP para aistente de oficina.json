@@ -1,0 +1,455 @@
+{
+  "name": "MCP para aistente de oficina",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_xdgk7JmjjVXLQT485WDC6Dj0XFqidTpsYkGbdkf8BI",
+          "mode": "list",
+          "cachedResultName": "Correos3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xdgk7JmjjVXLQT485WDC6Dj0XFqidTpsYkGbdkf8BI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xdgk7JmjjVXLQT485WDC6Dj0XFqidTpsYkGbdkf8BI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -464,
+        -48
+      ],
+      "id": "aec71a8b-5f4a-42cb-a63b-b56d947f0aec",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MeXfaeBzkYTtmlF7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1_xdgk7JmjjVXLQT485WDC6Dj0XFqidTpsYkGbdkf8BI",
+          "mode": "list",
+          "cachedResultName": "Correos3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xdgk7JmjjVXLQT485WDC6Dj0XFqidTpsYkGbdkf8BI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_xdgk7JmjjVXLQT485WDC6Dj0XFqidTpsYkGbdkf8BI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Personas": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Personas', ``, 'string') }}",
+            "Correos": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Correos', ``, 'string') }}",
+            "Edad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Edad', ``, 'string') }}",
+            "Nacionalidad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Nacionalidad', ``, 'string') }}",
+            "Estatura": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Estatura', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Personas",
+              "displayName": "Personas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Correos",
+              "displayName": "Correos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Edad",
+              "displayName": "Edad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nacionalidad",
+              "displayName": "Nacionalidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estatura",
+              "displayName": "Estatura",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -352,
+        -48
+      ],
+      "id": "3f34df9a-b1c5-41ed-ae21-76da8bd8bbe8",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MeXfaeBzkYTtmlF7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        -240,
+        -48
+      ],
+      "id": "077defb5-dc84-4724-a298-6347599d6cf1",
+      "name": "Send a message in Gmail",
+      "webhookId": "c2864c8c-2059-4bbf-9d65-bea7f9bdbe22",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XUe69ihIkKre4EQT",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "renteriajhony@gmail.com",
+          "mode": "list",
+          "cachedResultName": "renteriajhony@gmail.com"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        -16,
+        -48
+      ],
+      "id": "8167fa8f-99c6-4e84-b3af-bc29d1ad70e9",
+      "name": "Create_meeting",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "MXQ2noj49LR84IQK",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "value": "renteriajhony@gmail.com",
+          "mode": "list",
+          "cachedResultName": "renteriajhony@gmail.com"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        -128,
+        -48
+      ],
+      "id": "e63c2d4c-27df-444d-9a47-a3aca7ea04b7",
+      "name": "Delete_meeting",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "MXQ2noj49LR84IQK",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "renteriajhony@gmail.com",
+          "mode": "list",
+          "cachedResultName": "renteriajhony@gmail.com"
+        },
+        "limit": 10,
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('After', ``, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Before', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        -48
+      ],
+      "id": "93543a73-45c0-4a48-afb2-0037e45ab101",
+      "name": "get_meetings",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "MXQ2noj49LR84IQK",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "calendar": {
+          "__rl": true,
+          "value": "renteriajhony@gmail.com",
+          "mode": "list",
+          "cachedResultName": "renteriajhony@gmail.com"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+        "updateFields": {
+          "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+          "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        -48
+      ],
+      "id": "a8e8d4d7-3e33-49c7-8a96-c26471becbd0",
+      "name": "update_meeting",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "MXQ2noj49LR84IQK",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Este tool trae noticias de https://www.infobae.com/colombia/ ",
+        "workflowId": {
+          "__rl": true,
+          "value": "9bIr0Dh8evXb2K4n",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/9bIr0Dh8evXb2K4n",
+          "cachedResultName": "WebScraping_infobae"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {}
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        -368
+      ],
+      "id": "6eefd441-3e71-4c02-a129-704b043aac2b",
+      "name": "Noticias infobae",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "description": "Este tool trae noticias de https://elpais.com/america-colombia/actualidad/",
+        "workflowId": {
+          "__rl": true,
+          "value": "YfyYzoqaJnQPoBjl",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/YfyYzoqaJnQPoBjl",
+          "cachedResultName": "WebScraping_elpais_colombia"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -384
+      ],
+      "id": "cbd97428-e919-4621-9a4f-6fa62cc93f94",
+      "name": "Noticias el pais",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "path": "google"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -272,
+        -304
+      ],
+      "id": "1ba3a916-9f88-4889-abef-69f06a4bfcdc",
+      "name": "Google MCP Server Trigger",
+      "webhookId": "8ff08748-10e3-45f4-b433-6a91a785fa4f"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create_meeting": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete_meeting": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_meetings": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update_meeting": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noticias infobae": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noticias el pais": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Bogota",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "bc317ae2-8b4a-4a27-9d55-5e609cc334ca",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c67189a2a5cc939b779526305da0ba3d00e6c8cefb861e34dc708cd69afa1ed0"
+  },
+  "id": "7ZwJR9xklV2lWWwL",
+  "tags": []
+}

@@ -1,0 +1,237 @@
+{
+  "name": "Crear documentos con webhooks",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Crear documento al tener respuesta get de webhook\nCrea documento en gdrive, asigna al documento el nombre que se da en el formulario.",
+        "height": 384,
+        "width": 800,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        80,
+        -96
+      ],
+      "id": "52c448be-f5e8-401a-b2ec-065e346ae5d2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "resource": "spreadsheet",
+        "title": "={{ $json.query.nombre }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        336,
+        96
+      ],
+      "id": "838f02b1-e0ea-4f77-ac8f-c8891ae3eb0c",
+      "name": "Create spreadsheet"
+    },
+    {
+      "parameters": {
+        "content": "### Codigo de formulario\n```bash\n<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Enviar Nombre del Producto</title>\n  </head>\n  <body>\n    <h2>Ingresa el Nombre del Producto</h2>\n\n    <label for=\"productName\">Nombre del Producto:</label>\n    <input type=\"text\" id=\"productName\" placeholder=\"Ejemplo: Queso\" required />\n\n    <br /><br />\n\n    <button onclick=\"enviarNombre()\">Enviar</button>\n\n    <script>\n      function enviarNombre() {\n        const productName = document.getElementById(\"productName\").value;\n\n        if (!productName) {\n          alert(\"Por favor, ingresa el nombre del producto.\");\n          return;\n        }\n\n        // Codificar el nombre para que sea seguro en la URL\n        const encodedName = encodeURIComponent(productName);\n\n        fetch(\n          `http://localhost:5678/webhook/seleccionj?nombre=${encodedName}`,\n          {\n            method: \"GET\",\n          }\n        )\n          .then((response) => response.text())\n          .then((data) => console.log(\"Respuesta:\", data))\n          .catch((error) => console.error(\"Error:\", error));\n      }\n    </script>\n  </body>\n</html>\n```\n",
+        "height": 112,
+        "width": 256,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        576,
+        80
+      ],
+      "typeVersion": 1,
+      "id": "e5bf1d91-00ec-43d0-b6c6-0864fcf37637",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Envio de correo electronico con pagina web\nEnvia correo electronico dependiendo del proveedor que elija en el formulario",
+        "height": 624,
+        "width": 800,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        96,
+        336
+      ],
+      "id": "d1e9d1b3-39bb-4a33-b908-9083d8a4402e",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "### Codigo de formulario\n```bash\n<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Selecciona tu Rol</title>\n  </head>\n  <body>\n    <h2>Selecciona tu rol</h2>\n\n    <label for=\"email\">Tu correo:</label>\n    <input type=\"email\" id=\"email\" placeholder=\"Ingresa tu correo\" required />\n\n    <br /><br />\n\n    <button onclick=\"enviarDatos('proveedor')\">Soy Proveedor</button>\n    <button onclick=\"enviarDatos('cliente')\">Soy Cliente</button>\n\n    <script>\n      function enviarDatos(rol) {\n        const email = document.getElementById(\"email\").value;\n\n        if (!email) {\n          alert(\"Por favor, ingresa tu correo.\");\n          return;\n        }\n\n        fetch(\"http://localhost:5678/webhook-test/seleccionj\", {\n          method: \"POST\",\n          headers: { \"Content-Type\": \"application/json\" },\n          body: JSON.stringify({ rol: rol, email: email }),\n        })\n          .then((response) => response.text())\n          .then((data) => console.log(\"Respuesta:\", data))\n          .catch((error) => console.error(\"Error:\", error));\n      }\n    </script>\n  </body>\n</html>\n```\n",
+        "height": 176,
+        "width": 272,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        336,
+        432
+      ],
+      "typeVersion": 1,
+      "id": "75f5eae7-3811-4722-83e7-ad40e4613a0c",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "path": "seleccionj",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        144,
+        96
+      ],
+      "id": "06e604ea-fd3b-43c9-ab12-fef2b9ffb0dc",
+      "name": "Webhook GET",
+      "webhookId": "b5fa9bb8-eaa1-40bd-8699-9c7bd71887ff"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "seleccionj",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        144,
+        656
+      ],
+      "id": "e259edc3-fcfd-4c4e-99cd-1431e2ea31c2",
+      "name": "Webhook POST",
+      "webhookId": "b5fa9bb8-eaa1-40bd-8699-9c7bd71887ff"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "06d05c3f-75bb-414f-af41-f75577784ea4",
+              "leftValue": "={{ $json.body.rol }}",
+              "rightValue": "proveedor",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        656
+      ],
+      "id": "084dc2c6-85cf-437d-90c7-86c2f977c36c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook POST').item.json.body.email }}",
+        "subject": "=Hola {{ $('Webhook POST').item.json.body.rol }}",
+        "emailType": "text",
+        "message": "=Hola Amigo  {{ $('Webhook POST').item.json.body.rol }} :)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        640,
+        576
+      ],
+      "id": "a2500b82-fac7-4a22-8e5b-93168a804519",
+      "name": "Send a message",
+      "webhookId": "0a24da8e-fea8-4554-9aca-9e09c0bd2c1f"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook POST').item.json.body.email }}",
+        "subject": "Hola soy cli",
+        "message": "=Hola Amigo {{ $('Webhook POST').item.json.body.rol }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        560,
+        752
+      ],
+      "id": "d71d024d-3796-473f-9af7-872a765ba442",
+      "name": "Send a message1",
+      "webhookId": "44db9ba5-1c35-48c2-9701-371e5bbf88b5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook GET": {
+      "main": [
+        [
+          {
+            "node": "Create spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook POST": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d96c6592-5966-4eee-88cf-9b4b87083f81",
+  "meta": {
+    "instanceId": "30822421d990dd7399aaf3a1a85be1cf415d0e6c81f18dfe438d83d25e50fcbd"
+  },
+  "id": "ud5K9dGjkpAvIrfg",
+  "tags": []
+}
